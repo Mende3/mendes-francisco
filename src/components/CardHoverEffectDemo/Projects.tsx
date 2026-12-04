@@ -1,7 +1,7 @@
-import { ExternalLink } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { ExternalLink,  } from 'lucide-react'
+import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
-import { useInView } from 'framer-motion'
+import { FaGithub } from 'react-icons/fa'
 
 type Project = {
   title: string
@@ -11,6 +11,36 @@ type Project = {
   live: string | null
   highlight: boolean
 }
+
+const projects: Project[] = [
+  {
+    title: 'Mukanda',
+    description: [
+      'Plataforma SaaS multi-tenant de automação de WhatsApp com IA.',
+      'Pensada para PMEs angolanas.',
+    ],
+    tags: ['TypeScript', 'NestJS', 'WhatsApp', 'IA'],
+    github: undefined,
+    live: null,
+    highlight: true,
+  },
+  {
+    title: 'Projecto 2',
+    description: ['Descrição do projecto.'],
+    tags: ['React', 'Tailwind'],
+    github: 'https://github.com/teu-user/projecto-2',
+    live: 'https://exemplo.vercel.app',
+    highlight: false,
+  },
+  {
+    title: 'Projecto 3',
+    description: ['Descrição do projecto.'],
+    tags: ['Python', 'FastAPI'],
+    github: 'https://github.com/teu-user/projecto-3',
+    live: null,
+    highlight: false,
+  },
+]
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef(null)
@@ -22,7 +52,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       transition={{ duration: 0.5, delay: index * 0.15, ease: 'easeOut' }}
-      key={project.title}
       className={`group relative flex flex-col gap-4 rounded-xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10 ${
         project.highlight
           ? 'border-primary/40 bg-primary/10'
@@ -35,13 +64,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </span>
       )}
 
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-2">
         <h3 className="text-base font-semibold text-foreground">
           {project.title}
         </h3>
-        <p className="text-xs leading-relaxed text-foreground/60">
-          {project.description}
-        </p>
+        <ul className="flex flex-col gap-1">
+          {project.description.map((line) => (
+            <li key={line} className="text-xs leading-relaxed text-foreground/60">
+              {line}
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -56,14 +89,17 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       </div>
 
       <div className="mt-auto flex gap-3 pt-2">
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1.5 text-xs text-foreground/50 transition-colors hover:text-foreground"
-        >
-          GitHub
-        </a>
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-foreground/50 transition-colors hover:text-foreground"
+          >
+            <FaGithub size={14} />
+            GitHub
+          </a>
+        )}
         {project.live && (
           <a
             href={project.live}
@@ -97,7 +133,7 @@ export default function Projects() {
           Projectos
         </motion.h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {Project.map((project, index) => (
+          {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>

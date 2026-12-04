@@ -3,27 +3,16 @@ import { motion } from 'framer-motion'
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 
-const projects = [
-  {
-    title: 'Mukanda',
-    description:
-      'Plataforma SaaS de atendimento ao cliente via WhatsApp com IA, pensada para PMEs angolanas. Arquitectura multi-agente com NestJS, n8n e Mistral.',
-    tags: ['NestJS', 'WhatsApp API', 'n8n', 'Redis', 'PostgreSQL'],
-    github: 'https://github.com/Mende3/mukanda-app',
-    live: 'https://mukanda.ao',
-    highlight: true,
-  },
-  {
-    title: 'Ngolo',
-    description:
-      'Rede social full-stack com NestJS, Prisma, PostgreSQL, Redis e monitorização com Prometheus e Grafana.',
-    tags: ['NestJS', 'Prisma', 'Docker', 'Prometheus', 'Grafana', 'langGraph', 'AI', 'Redis'],
-    live: null,
-    highlight: false,
-  },
-]
+type Project = {
+  title: string
+  description: string[]
+  tags: string[]
+  github?: string
+  live: string | null
+  highlight: boolean
+}
 
-function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '0px 0px -80px 0px' })
 
@@ -108,7 +97,7 @@ export default function Projects() {
           Projectos
         </motion.h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {projects.map((project, index) => (
+          {Project.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>

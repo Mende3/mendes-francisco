@@ -48,7 +48,7 @@ const serviceIcons = [BarChart3, Code, MdOutlineArchitecture, Bot, TbApi];
 
 const translations = {
   pt: {
-    nav: ["Home", "Sobre", "Projetos", "Serviços"],
+    nav: ["Home", "Sobre", "Serviços", "Projetos"],
     contact: "Entre em contacto",
     role: "Engenheiro de software",
     hero: "Com experiência em IA e dados, desenvolvimento de software, automação e sysadmin",
@@ -81,7 +81,7 @@ const translations = {
     viewCv: "Visualizar CV",
     rights: "todos os direitos reservados.",
     services: [
-      ["IA e dados", "Construo pipelines de dados bem estruturados tanto para engenheria de dados e tambem para machine learning."],
+      ["Dados", "Construo pipelines de dados bem estruturados tanto para engenheria de dados e tambem para machine learning."],
       ["Programação intensiva", "Construo software com bases sólidas de programação de sistemas e engenharia backend."],
       ["Arquiteto de soluções", "Desenho estruturas técnicas e recomendo ferramentas que respondem aos objetivos do projeto."],
       ["Agentes de IA", "Criação de agentes de IA e integração de ferramentas."],
@@ -89,7 +89,7 @@ const translations = {
     ],
   },
   en: {
-    nav: ["Home", "About", "Projects", "Services"],
+    nav: ["Home", "About", "Services", "Projects"],
     contact: "Get in touch",
     role: "Software engineer",
     hero: "Experienced AI and data, software development, automation and sysadmin",
@@ -122,7 +122,7 @@ const translations = {
     viewCv: "View CV",
     rights: "all rights reserved.",
     services: [
-      ["AI and Data", "I build well-structured data pipelines for both data engineering and machine learning."],
+      ["Data", "I build well-structured data pipelines for both data engineering and machine learning."],
       ["Intensive programming", "I build software on strong foundations in systems programming and backend engineering."],
       ["Solution architecture", "I design technical structures and recommend tools that answer each project's goals."],
       ["AI agents", "Creation of AI agents and tool integrations."],
@@ -144,15 +144,18 @@ const skills = [
   "IA/PromptEnginer",
   "Redis",
   "Postgres/MongoDB/MySQL",
-  "airflow/n8n",
+  "airflow",
   "React",
+  "dbt",
+  "meltano",
+  "metabase",
   "Supabase",
   "Prisma",
   "NestJS/FastAPI",
   "Node",
+  "n8n",
   "BI",
   "Docker",
-  "meltano/dbt/metabase",
 ];
 // const fallbackTechnologies = [
 //   [
@@ -251,7 +254,7 @@ function App() {
             <button
               key={item}
               className={index === 0 ? "active" : ""}
-              onClick={() => scrollTo(["top", "sobre", "projetos", "serviços", "contact"][index])}
+              onClick={() => scrollTo(["top", "sobre", "serviços", "projetos", "contact"][index])}
             >
               {item}
             </button>
